@@ -12,15 +12,29 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.trainingrythm.data.ProfileRepository
 import com.example.trainingrythm.ui.navigation.BottomBar
 import com.example.trainingrythm.ui.navigation.Tab
+import com.example.trainingrythm.ui.profile.ProfileViewModel
+import com.example.trainingrythm.ui.profile.YouScreen
 import com.example.trainingrythm.ui.screens.PlaceholderScreen
 import com.example.trainingrythm.ui.theme.TrainingRythmTheme
+import kotlinx.coroutines.flow.first
 
 @Composable
-fun App(hevyApiKey: String) {
+fun App(
+    hevyApiKey: String,
+    profileRepository: ProfileRepository
+    ) {
     TrainingRythmTheme {
         var selectedTab by rememberSaveable { mutableStateOf(Tab.TODAY) }
+
+        LaunchedEffect(Unit) {
+            if (profileRepository.profile.first() == null) {
+                selectedTab = Tab.YOU
+            }
+        }
 
         Scaffold(
             containerColor = MaterialTheme.colorScheme.background,
@@ -41,7 +55,12 @@ fun App(hevyApiKey: String) {
                     Tab.TODAY -> PlaceholderScreen("Today")
                     Tab.PROGRESS -> PlaceholderScreen("Progress")
                     Tab.IMPORT -> PlaceholderScreen("Import")
-                    Tab.YOU -> PlaceholderScreen("You")
+                    Tab.YOU -> YouScreen(
+                        viewModel = viewModel { ProfileViewModel(profileRepository) },
+                        onSaved = {
+                            selectedTab = Tab.TODAY
+                        }
+                    )
                 }
             }
         }
