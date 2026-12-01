@@ -13,7 +13,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.trainingrythm.ui.theme.ThemePreview
 
 @Composable
 fun LabeledField(
@@ -47,6 +49,19 @@ fun LabeledField(
                 focusedContainerColor = MaterialTheme.colorScheme.background,
                 unfocusedContainerColor = MaterialTheme.colorScheme.background
             )
+        )
+    }
+}
+
+@Preview
+@Composable
+fun LabeledFieldPreview() {
+    ThemePreview {
+        LabeledField(
+            label = "Minutes each",
+            value = "15",
+            onValueChange = {},
+            keyboardType = KeyboardType.Number
         )
     }
 }

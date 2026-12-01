@@ -14,6 +14,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.trainingrythm.data.ProfileRepository
+import com.example.trainingrythm.data.remote.HevyApi
+import com.example.trainingrythm.ui.importdata.ImportScreen
+import com.example.trainingrythm.ui.importdata.ImportViewModel
 import com.example.trainingrythm.ui.navigation.BottomBar
 import com.example.trainingrythm.ui.navigation.Tab
 import com.example.trainingrythm.ui.profile.ProfileViewModel
@@ -24,7 +27,7 @@ import kotlinx.coroutines.flow.first
 
 @Composable
 fun App(
-    hevyApiKey: String,
+    hevyApi: HevyApi,
     profileRepository: ProfileRepository
     ) {
     TrainingRythmTheme {
@@ -54,7 +57,9 @@ fun App(
                 when (selectedTab) {
                     Tab.TODAY -> PlaceholderScreen("Today")
                     Tab.PROGRESS -> PlaceholderScreen("Progress")
-                    Tab.IMPORT -> PlaceholderScreen("Import")
+                    Tab.IMPORT -> ImportScreen(
+                        viewModel = viewModel { ImportViewModel(hevyApi) }
+                    )
                     Tab.YOU -> YouScreen(
                         viewModel = viewModel { ProfileViewModel(profileRepository) },
                         onSaved = {

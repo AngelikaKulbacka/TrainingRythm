@@ -9,8 +9,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.trainingrythm.ui.theme.CardBackground
+import com.example.trainingrythm.ui.theme.ThemePreview
 
 private val CardShape = RoundedCornerShape(24.dp)
 
@@ -31,4 +33,16 @@ fun AppCard(
             .padding(20.dp),
         content = content
     )
+}
+
+@Preview
+@Composable
+fun AppCardPreview() {
+    ThemePreview {
+        AppCard {
+            Column {
+                println("Card content")
+            }
+        }
+    }
 }

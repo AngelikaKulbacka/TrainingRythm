@@ -1,6 +1,5 @@
 package com.example.trainingrythm.ui.profile
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -24,7 +23,6 @@ import androidx.compose.ui.unit.dp
 import com.example.trainingrythm.model.Sex
 import com.example.trainingrythm.ui.components.AppCard
 import com.example.trainingrythm.ui.components.LabeledField
-import kotlinx.datetime.format.Padding
 
 @Composable
 fun YouScreen(

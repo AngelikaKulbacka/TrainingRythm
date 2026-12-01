@@ -19,7 +19,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             App(
-                hevyApiKey = BuildConfig.HEVY_API_KEY,
+                hevyApi = app.hevyApi,
                 profileRepository = app.profileRepository
             )
         }
